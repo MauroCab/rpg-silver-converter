@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Conversor de Divisa</h1>
+    <h2>Vieja Escuela</h2>
+    <div class="container">
+        <article class="conversor-oro">
+            <span>
+                <label for="amount-plata">Cantidad a pagar en Plata:</label>
+                <input type="number" id="amount-plata" placeholder="Ingrese la plata a pagar">
+            </span>
+            <span>
+                <label for="amount-oro">Oro Necesario:</label>
+                <input type="number" id="amount-oro" placeholder="-" disabled>
+            </span>
+            <span>
+                <label for="amount-plata-sobrante">Plata sobrante:</label>
+                <input type="number" id="amount-plata-sobrante" placeholder="-" disabled>
+            </span>
+
+            <button id="convertPlataAOroBtn">Convertir</button>
+            
+        </article>
+        <p id="error"></p>
+    </div>
+   
+    <script>
+        document.getElementById('convertPlataAOroBtn').addEventListener('click', function() {
+            document.getElementById('amount-oro').value = "";
+            document.getElementById('amount-plata-sobrante').value = "";
+
+            var cantidad = parseFloat(document.getElementById('amount-plata').value);
+            const ratioConversion = 10; 
+
+            if (!isNaN(cantidad) && cantidad > 0){
+                
+                var cantidadConvertida = cantidad / ratioConversion
+                if(cantidad % ratioConversion !== 0){
+                    cantidadConvertida = Math.ceil(cantidadConvertida);
+                }
+
+                document.getElementById('amount-oro').value = cantidadConvertida.toFixed(0).toString();
+
+                var oroUsado = document.getElementById('amount-oro').value;
+                const cantidadPlataSobrante = (oroUsado * ratioConversion) - cantidad;
+
+                document.getElementById('amount-plata-sobrante').value = cantidadPlataSobrante.toFixed(0).toString();
+
+                document.getElementById('error').innerText = ''
+
+            } else {
+                document.getElementById('error').innerText = 'Por favor, ingrese una cantidad válida.';
+            }
+        });
+    </script>
+</body>
+</html>
